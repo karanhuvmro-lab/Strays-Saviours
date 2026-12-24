@@ -1,12 +1,12 @@
 :root {
-  --bg: #f5efe6;           /* Light warm brown/cream matching logo background */
-  --surface: #fbf8f3;      /* Soft card surface */
-  --surface-alt: #ede3d4;  /* Slightly darker warm beige for alternate sections */
-  --text: #3b2a1a;         /* Deep chocolate brown from logo */
-  --muted: #6b533b;        /* Soft earthy brown for secondary text */
-  --accent: #7a4f2b;       /* Warm bronze/brown accent */
-  --accent-dark: #54351c;  /* Darker brown for hover */
-  --border: #dfd1be;       /* Subtle warm border */
+  --bg: #f5efe6;
+  --surface: #fbf8f3;
+  --surface-alt: #ede3d4;
+  --text: #3b2a1a;
+  --muted: #6b533b;
+  --accent: #7a4f2b;
+  --accent-dark: #54351c;
+  --border: #dfd1be;
 }
 
 * {
@@ -23,7 +23,7 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .container {
@@ -32,89 +32,91 @@ body {
 }
 
 .site-header {
-  position: sticky;
-  top: 0;
-  background: var(--bg); /* Solid background fixes text overlap bug */
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
-  z-index: 100;
+  padding: 28px 0 22px;
 }
 
-.nav-wrap {
+.header-center {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 0;
+  text-align: center;
+  gap: 16px;
 }
 
-.brand {
+.brand-center {
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 10px;
-  font-weight: 700;
-  font-size: 1.15rem;
-  color: var(--text);
   text-decoration: none;
+  color: var(--text);
 }
 
-.brand-logo {
-  width: 40px;
-  height: 40px;
+.brand-logo-lg {
+  width: 148px;
+  height: 148px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--accent);
+  border: 3px solid var(--accent);
 }
 
-.nav-links {
+.brand-title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.nav-boxes {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  justify-content: center;
+  gap: 10px;
 }
 
-.nav-links a {
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-
-.nav-links a:hover {
+.nav-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border: 1.5px solid var(--accent);
+  border-radius: 4px;
+  background: var(--surface);
   color: var(--accent-dark);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-box:hover {
+  background: var(--accent);
+  color: #fff;
 }
 
 .hero {
-  padding: 60px 0 48px;
+  padding: 46px 0 42px;
 }
 
-.tag {
-  display: inline-block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--accent-dark);
-  background: #e6d7c3;
-  padding: 5px 12px;
-  border-radius: 999px;
-  margin-bottom: 14px;
+.hero-center {
+  display: flex;
+  justify-content: center;
+  text-align: center;
 }
 
-h1 {
-  font-size: clamp(1.9rem, 5vw, 3rem);
-  line-height: 1.15;
-  margin-bottom: 14px;
+.hero-lead {
   color: var(--text);
-}
-
-.lead {
-  color: var(--muted);
-  max-width: 62ch;
-  margin-bottom: 24px;
+  font-size: clamp(1.05rem, 2.3vw, 1.25rem);
+  max-width: 68ch;
+  line-height: 1.75;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  margin-top: 18px;
 }
 
 .btn {
@@ -126,7 +128,6 @@ h1 {
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
-  transition: background 0.2s ease, transform 0.15s ease;
 }
 
 .btn-primary {
@@ -164,6 +165,10 @@ h2 {
   color: var(--text);
 }
 
+.section p + p {
+  margin-top: 12px;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -189,7 +194,6 @@ h2 {
   color: var(--muted);
 }
 
-/* Mission Statement Section */
 .mission-section {
   text-align: center;
   background: var(--bg);
@@ -212,7 +216,6 @@ h2 {
   font-weight: 800;
   color: var(--text);
   margin-bottom: 8px;
-  letter-spacing: 0.5px;
 }
 
 .mission-sub {
@@ -222,7 +225,6 @@ h2 {
   letter-spacing: 1px;
 }
 
-/* Contact Icons */
 .contact-sub {
   margin-bottom: 16px;
 }
@@ -246,16 +248,16 @@ h2 {
   background: var(--surface);
   border: 1.5px solid var(--border);
   color: var(--text);
-  transition: transform 0.15s ease, border-color 0.2s ease;
-}
-
-.contact-pill:hover {
-  transform: translateY(-2px);
 }
 
 .whatsapp-pill i {
   color: #1f8a4c;
   font-size: 1.25rem;
+}
+
+.instagram-pill i {
+  color: #c13584;
+  font-size: 1.2rem;
 }
 
 .email-pill i {
