@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stray's Saviours | Every Street Dog Deserves Love &amp; Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        // Tailwind theme tokens matching Stray's Saviours brand palette
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            DEFAULT: '#1B4332',
+                            light: '#2D6A4F',
+                            dark: '#122E22',
+                        },
+                        saffron: {
+                            DEFAULT: '#E76F51',
+                            light: '#F4A261',
+                            dark: '#D45638',
+                        },
+                        cream: '#FAF9F6',
+                        charcoal: '#1F2937',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        signature: ['Great Vibes', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            overflow-x: clip;
+            scroll-behavior: smooth;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .quote-fade {
+            transition: opacity 0.4s ease-in-out;
+        }
+        ::selection {
+            background-color: #F4A261;
+            color: #1B4332;
+        }
+    </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased">
+
+    <!-- Toast Notification Banner -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0 max-w-sm w-[calc(100%-3rem)] bg-forest text-white p-4 rounded-2xl shadow-2xl border border-forest-light flex items-start gap-3">
+        <div class="bg-saffron/20 text-saffron-light p-2 rounded-xl shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+        </div>
+        <div class="flex-1">
+            <h4 id="toast-title" class="font-bold text-sm">Success</h4>
+            <p id="toast-message" class="text-xs text-gray-200 mt-0.5 leading-relaxed"></p>
+        </div>
+        <button type="button" onclick="hideToast()" class="text-gray-300 hover:text-white p-1" aria-label="Close notification">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- 1. STICKY HEADER -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-gray-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#home" class="flex items-center gap-3 group">
+                    <!-- LOGO SLOT: Replace the SVG below with <img src="logo.png" alt="Stray's Saviours Logo" class="w-11 h-11 rounded-2xl object-cover shadow-md"> -->
+                    <div id="header-logo-slot" class="w-11 h-11 rounded-2xl bg-forest text-saffron-light flex items-center justify-center shadow-md overflow-hidden">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2.5L4.5 6v5.5c0 4.8 3.2 8.9 7.5 10 4.3-1.1 7.5-5.2 7.5-10V6L12 2.5z" fill="#2D6A4F" fill-opacity="0.4"/>
+                            <path d="M12 15.8s-3.6-2.2-3.6-4.5c0-1.1.9-2 2-2 .7 0 1.2.3 1.6.9.4-.6.9-.9 1.6-.9 1.1 0 2 .9 2 2 0 2.3-3.6 4.5-3.6 4.5z" fill="#F4A261" stroke="none"/>
+                        </svg>
+                    </div>
+                    <span class="font-display font-extrabold text-xl tracking-tight text-forest leading-none">Stray's Saviours</span>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-700">
+                    <a href="#home" class="hover:text-forest transition-colors">Home</a>
+                    <a href="#our-work" class="hover:text-forest transition-colors">Our Work</a>
+                    <a href="#impact" class="hover:text-forest transition-colors">Our Impact</a>
+                    <a href="#donate" class="hover:text-forest transition-colors">Donate / UPI</a>
+                    <a href="#volunteer" class="hover:text-forest transition-colors">Volunteer / Report</a>
+                    <a href="#contact" class="hover:text-forest transition-colors">Contact</a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <a href="#donate" class="hidden sm:inline-flex items-center gap-2 bg-saffron hover:bg-saffron-dark text-white font-semibold text-sm px-5 py-2.5 rounded-full shadow-md shadow-saffron/25 transition-all">
+                        Donate Now
+                    </a>
+                    <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-white border border-gray-200 text-forest">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-5 shadow-lg">
+            <div class="flex flex-col space-y-2 text-base font-medium">
+                <a href="#home" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-cream text-forest">Home</a>
+                <a href="#our-work" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-cream text-gray-700">Our Work</a>
+                <a href="#impact" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-cream text-gray-700">Our Impact</a>
+                <a href="#donate" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-cream text-gray-700">Donate / UPI</a>
+                <a href="#volunteer" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-cream text-gray-700">Volunteer / Report</a>
+                <a href="#contact" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-cream text-gray-700">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION (No Quick Links Card) -->
+    <section id="home" class="relative pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest/10 text-forest font-semibold text-xs sm:text-sm mb-6 border border-forest/15">
+                        <span class="w-2 h-2 rounded-full bg-saffron animate-pulse"></span>
+                        Est. Dec 2025 &bull; Community Driven
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-forest leading-[1.12] tracking-tight">
+                        Every Street Dog Deserves <span class="text-saffron">Love, Care</span> &amp; a Safe Meal
+                    </h1>
+
+                    <p class="mt-5 text-base sm:text-lg text-gray-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Our mission is simple &mdash; <strong>rescue, daily feeding, basic medical treatment, and loving adoptions</strong> for street dogs.
+                    </p>
+                </div>
+
+                <!-- Floating Mission Card -->
+                <div class="lg:col-span-5">
+                    <div class="mx-auto max-w-md lg:max-w-none animate-float">
+                        <div class="bg-gradient-to-br from-forest to-forest-dark rounded-[2.5rem] p-8 sm:p-10 text-white shadow-2xl border border-forest-light/30 relative overflow-hidden">
+                            <svg class="absolute -bottom-8 -right-8 w-44 h-44 text-white/5" viewBox="0 0 24 24" fill="currentColor">
+                                <circle cx="7.5" cy="9.5" r="2.2"/><circle cx="12" cy="6.5" r="2.3"/><circle cx="16.5" cy="9.5" r="2.2"/><circle cx="19" cy="14" r="1.8"/>
+                                <path d="M12 11.5c-3 0-5.5 2.5-5.5 5.2 0 1.8 1.4 3.3 3.2 3.3 1 0 1.8-.4 2.3-.4s1.3.4 2.3.4c1.8 0 3.2-1.5 3.2-3.3 0-2.7-2.5-5.2-5.5-5.2z"/>
+                            </svg>
+
+                            <div class="flex flex-col items-center text-center relative z-10">
+                                <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-white/10 border-4 border-saffron-light/50 flex items-center justify-center mb-6 shadow-inner">
+                                    <svg class="w-24 h-24 text-saffron-light" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M18 22C12 18 8 24 10 34c1 5 6 6 9 3"/>
+                                        <path d="M46 22c6-4 10 2 8 12-1 5-6 6-9 3"/>
+                                        <circle cx="32" cy="30" r="15" fill="#FAF9F6" fill-opacity="0.12"/>
+                                        <circle cx="26" cy="27" r="2.2" fill="currentColor" stroke="none"/>
+                                        <circle cx="38" cy="27" r="2.2" fill="currentColor" stroke="none"/>
+                                        <path d="M29 34c0-1.5 6-1.5 6 0 0 2-3 4-3 4s-3-2-3-4z" fill="currentColor" stroke="none"/>
+                                        <path d="M32 38c0 2.5-3.5 3.5-5.5 1.8"/>
+                                        <path d="M32 38c0 2.5 3.5 3.5 5.5 1.8"/>
+                                        <path d="M22 45c6 3.5 14 3.5 20 0" stroke="#E76F51" stroke-width="3"/>
+                                        <path d="M32 52.5s-3.5-2.3-3.5-4.6c0-1.2 1-2 2-2 .7 0 1.2.3 1.5.8.3-.5.8-.8 1.5-.8 1 0 2 .8 2 2 0 2.3-3.5 4.6-3.5 4.6z" fill="#E76F51" stroke="none"/>
+                                    </svg>
+                                </div>
+
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-saffron-light bg-white/10 px-4 py-1.5 rounded-full mb-4">BE KIND TO STRAYS</span>
+                                <h2 class="font-display font-bold text-2xl leading-snug">
+                                    "A small meal or a bowl of clean water can change their entire world."
+                                </h2>
+                                <p class="text-sm text-gray-300 mt-4">
+                                    &mdash; Stray's Saviours
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. IMPACT STATS BAR -->
+    <section id="impact" class="bg-forest text-white py-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8 text-center">
+                <div class="bg-forest-light/30 border border-white/10 rounded-3xl p-6 sm:p-8">
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-saffron-light">1200+</div>
+                    <p class="mt-2 text-sm sm:text-base font-medium text-gray-100">Meals Served</p>
+                    <p class="text-xs text-gray-300 mt-1">Fresh &amp; nutritious</p>
+                </div>
+                <div class="bg-forest-light/30 border border-white/10 rounded-3xl p-6 sm:p-8">
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-saffron-light">85+</div>
+                    <p class="mt-2 text-sm sm:text-base font-medium text-gray-100">Dogs Rescued &amp; Treated</p>
+                    <p class="text-xs text-gray-300 mt-1">First aid &amp; wound care</p>
+                </div>
+                <div class="bg-forest-light/30 border border-white/10 rounded-3xl p-6 sm:p-8">
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-saffron-light">0</div>
+                    <p class="mt-2 text-sm sm:text-base font-medium text-gray-100">Happy Adoptions</p>
+                    <p class="text-xs text-gray-300 mt-1">Loving forever homes</p>
+                </div>
+                <div class="bg-forest-light/30 border border-white/10 rounded-3xl p-6 sm:p-8">
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-saffron-light">100%</div>
+                    <p class="mt-2 text-sm sm:text-base font-medium text-gray-100">Volunteer Driven</p>
+                    <p class="text-xs text-gray-300 mt-1">Zero admin salaries</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CLICKABLE PILLARS SECTION -->
+    <section id="our-work" class="py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-saffron-dark font-bold text-xs sm:text-sm uppercase tracking-wider">WHAT WE DO</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest mt-2">Our Four Pillars of Compassion</h2>
+                <p class="text-gray-600 mt-4 leading-relaxed text-sm sm:text-base">
+                    Tap any pillar below to jump directly to the matching donation or volunteer/report action.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pillar 1: Daily Feeding Drive -> Donate -->
+                <button type="button" onclick="navigateFromPillar('#donate', null, null)" class="text-left bg-white rounded-3xl p-7 shadow-sm border border-gray-100 hover:border-saffron hover:shadow-md transition-all group cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-saffron/10 text-saffron flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 13h16a8 8 0 01-16 0zM9 9V7m6 2V7"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-forest mb-2 group-hover:text-saffron-dark transition-colors">Daily Feeding Drive</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Fresh home-cooked meals and clean drinking water bowls placed regularly so no stray sleeps hungry.
+                        </p>
+                    </div>
+                    <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-saffron-dark uppercase tracking-wider">
+                        Sponsor Meals &rarr;
+                    </span>
+                </button>
+
+                <!-- Pillar 2: Rescue & First Aid -> Report Mode -->
+                <button type="button" onclick="navigateFromPillar('#volunteer', 'report', null)" class="text-left bg-white rounded-3xl p-7 shadow-sm border border-gray-100 hover:border-saffron hover:shadow-md transition-all group cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-forest/10 text-forest flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-forest mb-2 group-hover:text-saffron-dark transition-colors">Rescue &amp; First Aid</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            We transport injured animals to the hospital for timely treatment and provide basic first aid for minor injuries.
+                        </p>
+                    </div>
+                    <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-saffron-dark uppercase tracking-wider">
+                        Report Injury &rarr;
+                    </span>
+                </button>
+
+                <!-- Pillar 3: Loving Adoptions -> Volunteer Mode (Foster Care / Adoption Help) -->
+                <button type="button" onclick="navigateFromPillar('#volunteer', 'volunteer', 'Foster Care / Adoption Help')" class="text-left bg-white rounded-3xl p-7 shadow-sm border border-gray-100 hover:border-forest hover:shadow-md transition-all group cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-saffron/10 text-saffron flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-forest mb-2 group-hover:text-forest-light transition-colors">Loving Adoptions</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Connecting rescued Indie puppies and friendly adult dogs with verified, caring families for safe forever homes.
+                        </p>
+                    </div>
+                    <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-forest uppercase tracking-wider">
+                        Help With Adoptions &rarr;
+                    </span>
+                </button>
+
+                <!-- Pillar 4: Vaccination & Sterilization -> Volunteer Mode -->
+                <button type="button" onclick="navigateFromPillar('#volunteer', 'volunteer', 'Rescue & First Aid Support')" class="text-left bg-white rounded-3xl p-7 shadow-sm border border-gray-100 hover:border-forest hover:shadow-md transition-all group cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-forest/10 text-forest flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-forest mb-2 group-hover:text-forest-light transition-colors">Vaccination &amp; Sterilization</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Organizing anti-rabies vaccination drives and promoting humane ABC sterilization along with community awareness.
+                        </p>
+                    </div>
+                    <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-forest uppercase tracking-wider">
+                        Volunteer for Drives &rarr;
+                    </span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SUPPORT OUR CAUSE / DONATE -->
+    <section id="donate" class="py-20 bg-white border-y border-gray-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10 max-w-2xl">
+                <span class="text-saffron-dark font-bold text-xs sm:text-sm uppercase tracking-wider">SUPPORT OUR CAUSE</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest mt-2 leading-tight">
+                    Every Rupee Goes Directly to Food &amp; Medicine
+                </h2>
+                <p class="text-gray-600 mt-4 leading-relaxed text-sm sm:text-base">
+                    We are a 100% volunteer-driven community group with zero admin salaries. Your small contribution can feed a hungry dog and give an injured stray a new lease on life.
+                </p>
+
+                <div class="mt-6 space-y-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-full bg-forest/10 text-forest flex items-center justify-center shrink-0 mt-0.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <p class="text-sm text-gray-700"><strong class="text-forest">Transparent Spending:</strong> Regular feeding &amp; rescue updates shared with supporters.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-full bg-forest/10 text-forest flex items-center justify-center shrink-0 mt-0.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <p class="text-sm text-gray-700"><strong class="text-forest">Direct Impact:</strong> Buy rice, kibble, bandages, antiseptics, and anti-rabies shots.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contribution Card -->
+            <div class="bg-cream rounded-[2rem] p-6 sm:p-10 border border-gray-200/80 shadow-sm">
+                <h3 class="font-display font-bold text-2xl text-forest mb-6">Choose Your Contribution</h3>
+
+                <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-6">
+                    <button type="button" onclick="selectAmount(100, this)" class="amount-btn bg-white border-2 border-gray-200 text-forest font-display font-extrabold text-xl py-4 rounded-2xl transition-all">₹100</button>
+                    <button type="button" onclick="selectAmount(250, this)" class="amount-btn bg-white border-2 border-gray-200 text-forest font-display font-extrabold text-xl py-4 rounded-2xl transition-all">₹250</button>
+                    <button type="button" onclick="selectAmount(500, this)" class="amount-btn bg-saffron border-2 border-saffron text-white font-display font-extrabold text-xl py-4 rounded-2xl shadow-md transition-all">₹500</button>
+                    <button type="button" onclick="selectAmount(1000, this)" class="amount-btn bg-white border-2 border-gray-200 text-forest font-display font-extrabold text-xl py-4 rounded-2xl transition-all">₹1000</button>
+                </div>
+
+                <label for="custom-amount" class="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">OR ENTER A CUSTOM AMOUNT (INR)</label>
+                <div class="relative mb-6">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-semibold">₹</span>
+                    <input type="number" id="custom-amount" min="10" placeholder="Enter amount e.g. 750" class="w-full pl-9 pr-4 py-3.5 rounded-2xl bg-white border border-gray-200 focus:border-forest outline-none text-sm font-medium">
+                </div>
+
+                <!-- Dynamic Impact Box -->
+                <div class="bg-gray-100/90 rounded-2xl p-4 sm:p-5 flex items-start gap-4 mb-6">
+                    <div class="w-11 h-11 rounded-xl bg-saffron/15 text-saffron flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p id="impact-heading" class="text-xs font-extrabold text-forest uppercase tracking-wider">YOUR IMPACT (₹500)</p>
+                        <p id="impact-desc" class="text-sm text-gray-600 mt-0.5 leading-relaxed">Covers basic first aid &amp; wound dressing for an injured dog.</p>
+                    </div>
+                </div>
+
+                <!-- UPI ID Box -->
+                <div class="bg-white rounded-2xl p-5 border border-gray-200 mb-5">
+                    <p class="text-[11px] font-bold text-gray-500 uppercase tracking-wider">UPI ID</p>
+                    <p id="upi-id" class="font-display font-bold text-lg text-forest mt-1 select-all">strayssaviours@upi</p>
+                    <button type="button" onclick="copyUPI()" class="mt-4 w-full inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-light text-white font-semibold py-3 rounded-xl transition-colors text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                        Copy UPI ID
+                    </button>
+                </div>
+
+                <a id="upi-pay-btn" href="upi://pay?pa=strayssaviours@upi&pn=Stray's%20Saviours&am=500&cu=INR&tn=Donation%20for%20Street%20Dogs" onclick="triggerUPIPayment()" class="w-full inline-flex items-center justify-center bg-saffron hover:bg-saffron-dark text-white font-bold py-4 rounded-2xl shadow-lg shadow-saffron/25 transition-all text-base">
+                    Confirm Donation Pledge &rarr;
+                </a>
+                <p class="text-[11px] text-center text-gray-500 mt-3">
+                    Opens your phone's available UPI app with the selected amount pre-filled.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. COMBINED VOLUNTEER / REPORT INJURED ANIMAL SECTION -->
+    <section id="volunteer" class="py-20 lg:py-24">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[2rem] p-6 sm:p-10 shadow-sm border border-gray-100">
+                <!-- Header Icon + Title -->
+                <div class="flex items-center gap-4 mb-6">
+                    <div id="form-icon-box" class="w-14 h-14 rounded-2xl bg-forest text-saffron-light flex items-center justify-center shrink-0">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 id="form-title" class="font-display font-extrabold text-2xl sm:text-3xl text-forest leading-tight">Join as a Volunteer</h2>
+                        <p id="form-subtitle" class="text-xs sm:text-sm text-gray-500 mt-0.5">Help us feed, rescue &amp; care locally</p>
+                    </div>
+                </div>
+
+                <!-- Option Switcher Toggle -->
+                <div class="grid grid-cols-2 gap-2 p-1.5 bg-cream rounded-2xl border border-gray-200 mb-6">
+                    <button type="button" id="tab-volunteer" onclick="switchFormMode('volunteer')" class="py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-forest text-white shadow-sm">
+                        Join as Volunteer
+                    </button>
+                    <button type="button" id="tab-report" onclick="switchFormMode('report')" class="py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all text-gray-600 hover:text-forest">
+                        Report Injured Animal
+                    </button>
+                </div>
+
+                <!-- Combined Form -->
+                <form id="combined-form" class="space-y-4">
+                    <div>
+                        <label for="cf-name" class="block text-sm font-semibold text-gray-700 mb-1.5">Full Name *</label>
+                        <input type="text" id="cf-name" required placeholder="e.g. Aarav Patel" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-gray-200 focus:border-forest outline-none text-sm">
+                    </div>
+
+                    <div>
+                        <label for="cf-phone" class="block text-sm font-semibold text-gray-700 mb-1.5">Phone / WhatsApp *</label>
+                        <input type="tel" id="cf-phone" required placeholder="10-digit mobile number" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-gray-200 focus:border-forest outline-none text-sm">
+                    </div>
+
+                    <div>
+                        <label for="cf-area" class="block text-sm font-semibold text-gray-700 mb-1.5">Area / Location *</label>
+                        <input type="text" id="cf-area" required placeholder="e.g. Street name, landmark, area" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-gray-200 focus:border-forest outline-none text-sm">
+                    </div>
+
+                    <!-- Volunteer-only fields -->
+                    <div id="volunteer-fields">
+                        <label for="cf-help-type" class="block text-sm font-semibold text-gray-700 mb-1.5">How would you like to help?</label>
+                        <select id="cf-help-type" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-gray-200 focus:border-forest outline-none text-sm">
+                            <option value="Daily / Weekend Feeding">Daily / Weekend Feeding</option>
+                            <option value="Rescue & First Aid Support">Rescue &amp; First Aid Support</option>
+                            <option value="Foster Care / Adoption Help">Foster Care / Adoption Help</option>
+                            <option value="Social Media & Awareness">Social Media &amp; Awareness</option>
+                        </select>
+                    </div>
+
+                    <!-- Injured Animal Report-only fields -->
+                    <div id="report-fields" class="hidden space-y-4">
+                        <div>
+                            <label for="cf-email" class="block text-sm font-semibold text-gray-700 mb-1.5">Email ID *</label>
+                            <input type="email" id="cf-email" placeholder="you@example.com" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-gray-200 focus:border-saffron outline-none text-sm">
+                            <p class="text-xs text-forest/80 font-medium mt-1.5">
+                                We only ask for your email address to send your Appreciation Certificate.
+                            </p>
+                        </div>
+
+                        <div>
+                            <label for="cf-urgency" class="block text-sm font-semibold text-gray-700 mb-1.5">Urgency Level</label>
+                            <select id="cf-urgency" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-gray-200 focus:border-saffron outline-none text-sm">
+                                <option value="Critical (Bleeding / Accident)">Critical (Bleeding / Accident)</option>
+                                <option value="High (Limping / Visible Wound)" selected>High (Limping / Visible Wound)</option>
+                                <option value="Medium (Sick / Weak)">Medium (Sick / Weak)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="cf-desc" class="block text-sm font-semibold text-gray-700 mb-1.5">Injury Details &amp; Landmark</label>
+                            <textarea id="cf-desc" rows="3" placeholder="Describe injury, dog's color, and exact landmark..." class="w-full px-4 py-3.5 rounded-2xl bg-white border border-gray-200 focus:border-saffron outline-none text-sm resize-none"></textarea>
+                        </div>
+
+                        <div>
+                            <label for="cf-image" class="block text-sm font-semibold text-gray-700 mb-1.5">Upload Photo (Optional)</label>
+                            <input type="file" id="cf-image" accept="image/*" class="w-full text-sm text-gray-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-saffron/15 file:text-saffron-dark bg-cream border border-dashed border-gray-300 rounded-2xl p-2 cursor-pointer">
+                            <p class="text-[11px] text-gray-500 mt-1.5">
+                                Note: WhatsApp links cannot auto-attach photos. Please attach the photo directly in the WhatsApp chat that opens.
+                            </p>
+                            <div id="image-preview-wrap" class="hidden mt-3 relative inline-block">
+                                <img id="image-preview" src="" alt="Injury preview" class="h-28 w-auto rounded-xl object-cover border border-gray-200 shadow-sm">
+                                <button type="button" onclick="removeSelectedImage()" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full px-2 py-0.5 text-xs font-bold shadow">&times;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="cf-submit-btn" class="w-full bg-forest hover:bg-forest-light text-white font-bold py-4 rounded-2xl shadow-md transition-all text-base mt-2">
+                        Register as Volunteer (WhatsApp)
+                    </button>
+                </form>
+
+                <!-- Inline Confirmation + Appreciation Certificate Preview (Shown after submitting an injury report) -->
+                <div id="report-confirmation" class="hidden mt-8 pt-8 border-t border-gray-200 space-y-5">
+                    <div class="bg-forest/5 border border-forest/20 rounded-2xl p-4 sm:p-5">
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-forest text-saffron-light flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-forest text-base">Appreciation Certificate Queued for Email (Demo)</h3>
+                                <p id="email-queue-text" class="text-xs sm:text-sm text-gray-600 mt-1 leading-relaxed"></p>
+                                <p class="text-[11px] text-gray-500 mt-2">
+                                    Demo note: Live email delivery requires connecting an <strong>EmailJS</strong> or <strong>Google Apps Script</strong> webhook. Check Inbox/Spam once connected.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inline Certificate Card Preview (Single signature: Karanhuvmro) -->
+                    <div class="bg-cream border-4 border-forest rounded-[1.75rem] p-6 sm:p-8 text-center relative shadow-inner">
+                        <div class="border border-saffron/60 rounded-2xl p-5 sm:p-7">
+                            <!-- LOGO SLOT FOR CERTIFICATE: Swap in <img src="logo.png" ...> when ready -->
+                            <div class="w-14 h-14 mx-auto rounded-full bg-forest text-saffron-light flex items-center justify-center mb-3">
+                                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2.5L4.5 6v5.5c0 4.8 3.2 8.9 7.5 10 4.3-1.1 7.5-5.2 7.5-10V6L12 2.5z" fill="#2D6A4F" fill-opacity="0.4"/>
+                                    <path d="M12 15.8s-3.6-2.2-3.6-4.5c0-1.1.9-2 2-2 .7 0 1.2.3 1.6.9.4-.6.9-.9 1.6-.9 1.1 0 2 .9 2 2 0 2.3-3.6 4.5-3.6 4.5z" fill="#F4A261" stroke="none"/>
+                                </svg>
+                            </div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-forest">Stray's Saviours</p>
+                            <h4 class="font-display font-extrabold text-xl sm:text-2xl text-saffron mt-1">Certificate of Appreciation</h4>
+                            <p class="text-xs text-gray-500 mt-3">Awarded with gratitude to</p>
+                            <p id="cert-preview-name" class="font-display font-extrabold text-2xl sm:text-3xl text-forest mt-1">Kind Supporter</p>
+                            <p class="text-xs sm:text-sm text-gray-600 max-w-lg mx-auto mt-3 leading-relaxed">
+                                Thank you for reporting an injured street animal and helping our team provide timely care.
+                            </p>
+
+                            <div class="mt-6 pt-5 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-600">
+                                <div class="text-center sm:text-left">
+                                    <p id="cert-preview-date" class="font-semibold text-forest"></p>
+                                    <p id="cert-preview-id" class="text-gray-500 mt-0.5"></p>
+                                </div>
+                                <div class="text-center sm:text-right">
+                                    <p class="font-signature text-3xl text-forest leading-none">Karanhuvmro</p>
+                                    <p class="font-bold text-forest text-xs mt-1">Karanhuvmro</p>
+                                    <p class="text-saffron-dark font-semibold text-[11px]">Founder &amp; Director</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. ROTATING QUOTES BAND -->
+    <section class="bg-forest-dark text-white py-16 px-4 text-center">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-saffron-light text-6xl font-display leading-none mb-2">&ldquo;</div>
+            <p id="rotating-quote" class="font-display font-bold text-xl sm:text-2xl leading-relaxed quote-fade">
+                "Adopt, don't shop. Indian street dogs are among the most loyal, smart, and loving companions."
+            </p>
+            <p id="rotating-author" class="text-saffron-light text-sm font-medium mt-4">&mdash; Adoption Drive</p>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer id="contact" class="bg-forest text-white pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-saffron text-white flex items-center justify-center shadow-md">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2.5L4.5 6v5.5c0 4.8 3.2 8.9 7.5 10 4.3-1.1 7.5-5.2 7.5-10V6L12 2.5z" fill="#FFFFFF" fill-opacity="0.18"/>
+                        <path d="M12 15.8s-3.6-2.2-3.6-4.5c0-1.1.9-2 2-2 .7 0 1.2.3 1.6.9.4-.6.9-.9 1.6-.9 1.1 0 2 .9 2 2 0 2.3-3.6 4.5-3.6 4.5z" fill="#FFFFFF" stroke="none"/>
+                    </svg>
+                </div>
+                <span class="font-display font-extrabold text-2xl">Stray's Saviours</span>
+            </div>
+
+            <p class="text-gray-300 text-sm max-w-md leading-relaxed mb-6">
+                A grassroots, volunteer-led street dog rescue and daily feeding initiative since December 2025.
+            </p>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-xs text-gray-200 mb-10 max-w-md">
+                <span class="text-saffron-light font-bold">Emergency note:</span> Please stay with injured strays until help arrives.
+            </div>
+
+            <div class="pb-10 border-b border-white/10">
+                <h4 class="text-saffron-light font-bold text-base mb-5">Contact Us</h4>
+                <div class="flex items-center gap-3">
+                    <a href="https://www.instagram.com/strayssaviours" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-12 h-12 rounded-2xl bg-white/10 hover:bg-saffron flex items-center justify-center transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="https://wa.me/919998415704" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-12 h-12 rounded-2xl bg-white/10 hover:bg-green-500 flex items-center justify-center transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.52 3.48A11.86 11.86 0 0012.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 005.78 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.47-8.41zM12.04 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.71.97.99-3.62-.23-.37a9.87 9.87 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.86-9.92 9.86z"/>
+                        </svg>
+                    </a>
+                    <a href="mailto:strayssaviours@gmail.com" aria-label="Email" class="w-12 h-12 rounded-2xl bg-white/10 hover:bg-saffron flex items-center justify-center transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <p class="text-center text-xs text-gray-400 pt-6">
+                &copy; 2026 Stray's Saviours.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const WHATSAPP_NUMBER = '919998415704';
+        const UPI_ID = 'strayssaviours@upi';
+        let selectedDonation = 500;
+        let currentMode = 'volunteer';
+
+        // Mobile Menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Toast helpers
+        let toastTimeout;
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.remove('translate-y-4', 'opacity-0'), 10);
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(hideToast, 5000);
+        }
+        function hideToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('translate-y-4', 'opacity-0');
+            setTimeout(() => toast.classList.add('hidden'), 300);
+        }
+
+        // Pillar navigation + form mode switching
+        function navigateFromPillar(targetSelector, mode, helpOption) {
+            if (mode) {
+                switchFormMode(mode);
+            }
+            if (helpOption && mode === 'volunteer') {
+                const selectEl = document.getElementById('cf-help-type');
+                if (selectEl) selectEl.value = helpOption;
+            }
+            const target = document.querySelector(targetSelector);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Donation amount & UPI deep link logic
+        function getImpactText(amount) {
+            if (amount < 200) return 'Feeds 3–4 hungry street dogs with a fresh, nutritious meal.';
+            if (amount < 400) return 'Provides meals and clean water bowls for a neighborhood pack.';
+            if (amount < 800) return 'Covers basic first aid & wound dressing for an injured dog.';
+            return 'Helps fund emergency vet treatment, medicines, and anti-rabies shots.';
+        }
+
+        function getUpiUrl(amount) {
+            return `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent("Stray's Saviours")}&am=${encodeURIComponent(amount)}&cu=INR&tn=${encodeURIComponent('Donation for Street Dogs')}`;
+        }
+
+        function updateImpactUI(amount) {
+            selectedDonation = amount;
+            document.getElementById('impact-heading').textContent = `YOUR IMPACT (₹${amount})`;
+            document.getElementById('impact-desc').textContent = getImpactText(amount);
+            document.getElementById('upi-pay-btn').href = getUpiUrl(amount);
+        }
+
+        function selectAmount(amount, btn) {
+            document.querySelectorAll('.amount-btn').forEach(b => {
+                b.classList.remove('bg-saffron', 'border-saffron', 'text-white', 'shadow-md');
+                b.classList.add('bg-white', 'border-gray-200', 'text-forest');
+            });
+            btn.classList.remove('bg-white', 'border-gray-200', 'text-forest');
+            btn.classList.add('bg-saffron', 'border-saffron', 'text-white', 'shadow-md');
+            document.getElementById('custom-amount').value = '';
+            updateImpactUI(amount);
+        }
+
+        document.getElementById('custom-amount').addEventListener('input', (e) => {
+            const val = parseInt(e.target.value, 10);
+            if (val > 0) {
+                document.querySelectorAll('.amount-btn').forEach(b => {
+                    b.classList.remove('bg-saffron', 'border-saffron', 'text-white', 'shadow-md');
+                    b.classList.add('bg-white', 'border-gray-200', 'text-forest');
+                });
+                updateImpactUI(val);
+            }
+        });
+
+        function copyUPI() {
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(UPI_ID)
+                        .then(() => showToast('UPI Copied', `${UPI_ID} copied to clipboard.`))
+                        .catch(() => fallbackCopy(UPI_ID));
+                } else {
+                    fallbackCopy(UPI_ID);
+                }
+            } catch (err) {
+                fallbackCopy(UPI_ID);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const t = document.createElement('textarea');
+            t.value = text;
+            document.body.appendChild(t);
+            t.select();
+            document.execCommand('copy');
+            document.body.removeChild(t);
+            showToast('UPI Copied', `${text} copied to clipboard.`);
+        }
+
+        function triggerUPIPayment() {
+            showToast('Opening UPI App', `Launching your available UPI app for ₹${selectedDonation}.`);
+        }
+
+        // Combined Form Mode Switcher
+        function switchFormMode(mode) {
+            currentMode = mode;
+            const tabVol = document.getElementById('tab-volunteer');
+            const tabRep = document.getElementById('tab-report');
+            const volFields = document.getElementById('volunteer-fields');
+            const repFields = document.getElementById('report-fields');
+            const emailInput = document.getElementById('cf-email');
+            const title = document.getElementById('form-title');
+            const subtitle = document.getElementById('form-subtitle');
+            const submitBtn = document.getElementById('cf-submit-btn');
+            const iconBox = document.getElementById('form-icon-box');
+
+            if (mode === 'volunteer') {
+                tabVol.className = 'py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-forest text-white shadow-sm';
+                tabRep.className = 'py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all text-gray-600 hover:text-forest';
+                volFields.classList.remove('hidden');
+                repFields.classList.add('hidden');
+                emailInput.required = false;
+                title.textContent = 'Join as a Volunteer';
+                subtitle.textContent = 'Help us feed, rescue & care locally';
+                submitBtn.textContent = 'Register as Volunteer (WhatsApp)';
+                submitBtn.className = 'w-full bg-forest hover:bg-forest-light text-white font-bold py-4 rounded-2xl shadow-md transition-all text-base mt-2';
+                iconBox.className = 'w-14 h-14 rounded-2xl bg-forest text-saffron-light flex items-center justify-center shrink-0';
+            } else {
+                tabRep.className = 'py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all bg-saffron text-white shadow-sm';
+                tabVol.className = 'py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all text-gray-600 hover:text-forest';
+                volFields.classList.add('hidden');
+                repFields.classList.remove('hidden');
+                emailInput.required = true;
+                title.textContent = 'Report Injured Animal';
+                subtitle.textContent = 'Alert our team on WhatsApp & queue your email certificate';
+                submitBtn.textContent = 'Submit Report & Alert WhatsApp';
+                submitBtn.className = 'w-full bg-saffron hover:bg-saffron-dark text-white font-bold py-4 rounded-2xl shadow-md shadow-saffron/25 transition-all text-base mt-2';
+                iconBox.className = 'w-14 h-14 rounded-2xl bg-saffron text-white flex items-center justify-center shrink-0';
+            }
+        }
+
+        // Optional Photo Upload Preview
+        const cfImage = document.getElementById('cf-image');
+        const previewWrap = document.getElementById('image-preview-wrap');
+        const previewImg = document.getElementById('image-preview');
+
+        cfImage.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return removeSelectedImage();
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                previewImg.src = ev.target.result;
+                previewWrap.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function removeSelectedImage() {
+            cfImage.value = '';
+            previewImg.src = '';
+            previewWrap.classList.add('hidden');
+        }
+
+        // Combined Form Submit
+        document.getElementById('combined-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('cf-name').value.trim();
+            const phone = document.getElementById('cf-phone').value.trim();
+            const area = document.getElementById('cf-area').value.trim();
+
+            if (currentMode === 'volunteer') {
+                const helpType = document.getElementById('cf-help-type').value;
+                const text =
+                    `*New Volunteer Request - Stray's Saviours*\n\n` +
+                    `*Name:* ${name}\n` +
+                    `*Phone:* ${phone}\n` +
+                    `*Area:* ${area}\n` +
+                    `*How I want to help:* ${helpType}`;
+                showToast('Opening WhatsApp', 'Send the message to complete your volunteer registration.');
+                window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+            } else {
+                const email = document.getElementById('cf-email').value.trim();
+                const urgency = document.getElementById('cf-urgency').value;
+                const desc = document.getElementById('cf-desc').value.trim();
+                const hasPhoto = cfImage.files && cfImage.files.length > 0;
+                const reportId = 'SS-' + Math.floor(100000 + Math.random() * 900000);
+                const today = new Date().toLocaleDateString('en-IN', {
+                    day: '2-digit',
+                    month: 'long',
+                    year: 'numeric'
+                });
+
+                const waText =
+                    `*Injured Animal Report - Stray's Saviours*\n` +
+                    `*Report ID:* ${reportId}\n\n` +
+                    `*Reporter:* ${name}\n` +
+                    `*Phone:* ${phone}\n` +
+                    `*Email:* ${email}\n` +
+                    `*Location/Area:* ${area}\n` +
+                    `*Urgency:* ${urgency}\n` +
+                    `*Details:* ${desc || 'Not provided'}\n` +
+                    (hasPhoto ? `*Photo:* Attaching photo in the next message.\n` : '');
+
+                // Update inline confirmation & certificate preview
+                document.getElementById('email-queue-text').textContent =
+                    `Simulated email confirmation for ${email}: your Appreciation Certificate (${reportId}) is ready to be dispatched once EmailJS or a Google Apps Script webhook is connected.`;
+                document.getElementById('cert-preview-name').textContent = name;
+                document.getElementById('cert-preview-date').textContent = `Date: ${today}`;
+                document.getElementById('cert-preview-id').textContent = `Report ID: ${reportId}`;
+                document.getElementById('report-confirmation').classList.remove('hidden');
+
+                showToast('Report Ready & Certificate Queued', `Simulated email queued for ${email}. Opening WhatsApp alert...`);
+                window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`, '_blank', 'noopener,noreferrer');
+            }
+        });
+
+        // Rotating Quotes
+        const quotes = [
+            { text: '"Adopt, don\'t shop. Indian street dogs are among the most loyal, smart, and loving companions."', author: '— Adoption Drive' },
+            { text: '"A small meal or a bowl of clean water can change their entire world."', author: '— Stray\'s Saviours' },
+            { text: '"Saving one dog will not change the world, but surely for that one dog, the world will change forever."', author: '— Rescue Team' }
+        ];
+        let qIdx = 0;
+        const qEl = document.getElementById('rotating-quote');
+        const aEl = document.getElementById('rotating-author');
+        setInterval(() => {
+            qEl.style.opacity = 0;
+            setTimeout(() => {
+                qIdx = (qIdx + 1) % quotes.length;
+                qEl.textContent = quotes[qIdx].text;
+                aEl.textContent = quotes[qIdx].author;
+                qEl.style.opacity = 1;
+            }, 400);
+        }, 5000);
+    </script>
+</body>
+</html>
