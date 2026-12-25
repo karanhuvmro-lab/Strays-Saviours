@@ -1,0 +1,301 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stray's Saviours | Every Street Dog Deserves Love &amp; Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            DEFAULT: '#1B4332',
+                            light: '#2D6A4F',
+                            dark: '#122E22',
+                        },
+                        saffron: {
+                            DEFAULT: '#E76F51',
+                            light: '#F4A261',
+                            dark: '#D45638',
+                        },
+                        cream: '#FAF9F6',
+                        charcoal: '#1F2937',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            overflow-x: clip;
+            scroll-behavior: smooth;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .quote-fade {
+            transition: opacity 0.4s ease-in-out;
+        }
+        ::selection {
+            background-color: #F4A261;
+            color: #1B4332;
+        }
+    </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0 max-w-sm w-[calc(100%-3rem)] bg-forest text-white p-4 rounded-2xl shadow-2xl border border-forest-light flex items-start gap-3">
+        <div class="bg-saffron/20 text-saffron-light p-2 rounded-xl shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+        </div>
+        <div class="flex-1">
+            <h4 id="toast-title" class="font-bold text-sm">Success!</h4>
+            <p id="toast-message" class="text-xs text-gray-200 mt-0.5 leading-relaxed"></p>
+        </div>
+        <button type="button" onclick="hideToast()" class="text-gray-300 hover:text-white p-1" aria-label="Close">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- 1. STICKY HEADER -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-gray-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-forest text-saffron-light flex items-center justify-center shadow-md">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="7.5" cy="9.5" r="2.2"/>
+                            <circle cx="12" cy="6.5" r="2.3"/>
+                            <circle cx="16.5" cy="9.5" r="2.2"/>
+                            <circle cx="19" cy="14" r="1.8"/>
+                            <path d="M12 11.5c-3 0-5.5 2.5-5.5 5.2 0 1.8 1.4 3.3 3.2 3.3 1 0 1.8-.4 2.3-.4s1.3.4 2.3.4c1.8 0 3.2-1.5 3.2-3.3 0-2.7-2.5-5.2-5.5-5.2z"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-xl tracking-tight text-forest leading-none">Stray's Saviours</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-700">
+                    <a href="#home" class="hover:text-forest transition-colors">Home</a>
+                    <a href="#our-work" class="hover:text-forest transition-colors">Our Work</a>
+                    <a href="#impact" class="hover:text-forest transition-colors">Our Impact</a>
+                    <a href="#donate" class="hover:text-forest transition-colors">Donate / UPI</a>
+                    <a href="#volunteer" class="hover:text-forest transition-colors">Volunteer / Report</a>
+                    <a href="#contact" class="hover:text-forest transition-colors">Contact</a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <a href="#donate" class="hidden sm:inline-flex items-center gap-2 bg-saffron hover:bg-saffron-dark text-white font-semibold text-sm px-5 py-2.5 rounded-full shadow-md shadow-saffron/25 transition-all">
+                        Donate Now
+                    </a>
+                    <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-white border border-gray-200 text-forest">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-5 shadow-lg">
+            <div class="flex flex-col space-y-2 text-base font-medium">
+                <a href="#home" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-cream text-forest">Home</a>
+                <a href="#our-work" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-cream text-gray-700">Our Work</a>
+                <a href="#impact" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-cream text-gray-700">Our Impact</a>
+                <a href="#donate" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-cream text-gray-700">Donate / UPI</a>
+                <a href="#volunteer" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-cream text-gray-700">Volunteer / Report</a>
+                <a href="#contact" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-cream text-gray-700">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="relative pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest/10 text-forest font-semibold text-xs sm:text-sm mb-6 border border-forest/15">
+                        <span class="w-2 h-2 rounded-full bg-saffron animate-pulse"></span>
+                        Est. Dec 2025 &bull; Community Driven
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-forest leading-[1.12] tracking-tight">
+                        Every Street Dog Deserves <span class="text-saffron">Love, Care</span> &amp; a Safe Meal
+                    </h1>
+
+                    <p class="mt-5 text-base sm:text-lg text-gray-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Our mission is simple &mdash; <strong>rescue, daily feeding, basic medical treatment, and loving adoptions</strong> for street dogs.
+                    </p>
+
+                    <!-- Quick Links -->
+                    <div class="mt-8">
+                        <p class="text-xs font-bold uppercase tracking-wider text-saffron-dark mb-3">Quick Links</p>
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
+                            <a href="#home" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest text-white font-semibold text-sm shadow-sm hover:bg-forest-light transition-all">
+                                Home
+                            </a>
+                            <a href="#our-work" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-forest border border-forest/20 font-semibold text-sm shadow-sm hover:bg-forest hover:text-white hover:border-forest transition-all">
+                                Our Work
+                            </a>
+                            <a href="#impact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-forest border border-forest/20 font-semibold text-sm shadow-sm hover:bg-forest hover:text-white hover:border-forest transition-all">
+                                Our Impact
+                            </a>
+                            <a href="#donate" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-saffron text-white font-semibold text-sm shadow-sm hover:bg-saffron-dark transition-all">
+                                Donate / UPI
+                            </a>
+                            <a href="#volunteer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-forest border border-forest/20 font-semibold text-sm shadow-sm hover:bg-forest hover:text-white hover:border-forest transition-all">
+                                Volunteer / Report
+                            </a>
+                            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-forest border border-forest/20 font-semibold text-sm shadow-sm hover:bg-forest hover:text-white hover:border-forest transition-all">
+                                Contact
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Floating Card -->
+                <div class="lg:col-span-5">
+                    <div class="mx-auto max-w-md lg:max-w-none animate-float">
+                        <div class="bg-gradient-to-br from-forest to-forest-dark rounded-[2.5rem] p-8 sm:p-10 text-white shadow-2xl border border-forest-light/30 relative overflow-hidden">
+                            <svg class="absolute -bottom-8 -right-8 w-44 h-44 text-white/5" viewBox="0 0 24 24" fill="currentColor">
+                                <circle cx="7.5" cy="9.5" r="2.2"/><circle cx="12" cy="6.5" r="2.3"/><circle cx="16.5" cy="9.5" r="2.2"/><circle cx="19" cy="14" r="1.8"/>
+                                <path d="M12 11.5c-3 0-5.5 2.5-5.5 5.2 0 1.8 1.4 3.3 3.2 3.3 1 0 1.8-.4 2.3-.4s1.3.4 2.3.4c1.8 0 3.2-1.5 3.2-3.3 0-2.7-2.5-5.2-5.5-5.2z"/>
+                            </svg>
+
+                            <div class="flex flex-col items-center text-center relative z-10">
+                                <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-white/10 border-4 border-saffron-light/50 flex items-center justify-center mb-6 shadow-inner">
+                                    <svg class="w-24 h-24 text-saffron-light" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M18 22C12 18 8 24 10 34c1 5 6 6 9 3"/>
+                                        <path d="M46 22c6-4 10 2 8 12-1 5-6 6-9 3"/>
+                                        <circle cx="32" cy="30" r="15" fill="#FAF9F6" fill-opacity="0.12"/>
+                                        <circle cx="26" cy="27" r="2.2" fill="currentColor" stroke="none"/>
+                                        <circle cx="38" cy="27" r="2.2" fill="currentColor" stroke="none"/>
+                                        <path d="M29 34c0-1.5 6-1.5 6 0 0 2-3 4-3 4s-3-2-3-4z" fill="currentColor" stroke="none"/>
+                                        <path d="M32 38c0 2.5-3.5 3.5-5.5 1.8"/>
+                                        <path d="M32 38c0 2.5 3.5 3.5 5.5 1.8"/>
+                                        <path d="M22 45c6 3.5 14 3.5 20 0" stroke="#E76F51" stroke-width="3"/>
+                                        <path d="M32 52.5s-3.5-2.3-3.5-4.6c0-1.2 1-2 2-2 .7 0 1.2.3 1.5.8.3-.5.8-.8 1.5-.8 1 0 2 .8 2 2 0 2.3-3.5 4.6-3.5 4.6z" fill="#E76F51" stroke="none"/>
+                                    </svg>
+                                </div>
+
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-saffron-light bg-white/10 px-4 py-1.5 rounded-full mb-4">BE KIND TO STRAYS</span>
+                                <h3 class="font-display font-bold text-2xl leading-snug">
+                                    "A small meal or a bowl of clean water can change their entire world."
+                                </h3>
+                                <p class="text-sm text-gray-300 mt-4">
+                                    &mdash; Stray's Saviours
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. IMPACT STATS -->
+    <section id="impact" class="bg-forest text-white py-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8 text-center">
+                <div class="bg-forest-light/30 border border-white/10 rounded-3xl p-6 sm:p-8">
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-saffron-light">1200+</div>
+                    <p class="mt-2 text-sm sm:text-base font-medium text-gray-100">Meals Served</p>
+                    <p class="text-xs text-gray-300 mt-1">Fresh &amp; nutritious</p>
+                </div>
+                <div class="bg-forest-light/30 border border-white/10 rounded-3xl p-6 sm:p-8">
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-saffron-light">85+</div>
+                    <p class="mt-2 text-sm sm:text-base font-medium text-gray-100">Dogs Rescued &amp; Treated</p>
+                    <p class="text-xs text-gray-300 mt-1">First aid &amp; wound care</p>
+                </div>
+                <div class="bg-forest-light/30 border border-white/10 rounded-3xl p-6 sm:p-8">
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-saffron-light">0</div>
+                    <p class="mt-2 text-sm sm:text-base font-medium text-gray-100">Happy Adoptions</p>
+                    <p class="text-xs text-gray-300 mt-1">Loving forever homes</p>
+                </div>
+                <div class="bg-forest-light/30 border border-white/10 rounded-3xl p-6 sm:p-8">
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-saffron-light">100%</div>
+                    <p class="mt-2 text-sm sm:text-base font-medium text-gray-100">Volunteer Driven</p>
+                    <p class="text-xs text-gray-300 mt-1">Zero admin salaries</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. WHAT WE DO (4 PILLARS) -->
+    <section id="our-work" class="py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-saffron-dark font-bold text-xs sm:text-sm uppercase tracking-wider">WHAT WE DO</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest mt-2">Our Four Pillars of Compassion</h2>
+                <p class="text-gray-600 mt-4 leading-relaxed text-sm sm:text-base">
+                    Every day, we strive to make life a little safer and brighter for our voiceless friends in the neighborhood.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pillar 1 -->
+                <div class="bg-white rounded-3xl p-7 shadow-sm border border-gray-100">
+                    <div class="w-14 h-14 rounded-2xl bg-saffron/10 text-saffron flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 13h16a8 8 0 01-16 0zM9 9V7m6 2V7"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-2">Daily Feeding Drive</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Fresh home-cooked meals and clean drinking water bowls placed regularly so no stray sleeps hungry.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-white rounded-3xl p-7 shadow-sm border border-gray-100">
+                    <div class="w-14 h-14 rounded-2xl bg-forest/10 text-forest flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-2">Rescue &amp; First Aid</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        We work to transport injured animals to the hospital and ensure they receive timely medical treatment, while also providing basic first aid for minor injuries.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-white rounded-3xl p-7 shadow-sm border border-gray-100">
+                    <div class="w-14 h-14 rounded-2xl bg-saffron/10 text-saffron flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-2">Loving Adoptions</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Connecting rescued Indie puppies and friendly adult dogs with verified, caring families for safe forever homes.
+                    </p>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="bg-white rounded-3xl p-7 shadow-sm border border-gray-100">
+                    <div class="w-14 h-14 rounded-2xl bg-forest/10 text-forest flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap
